@@ -1,0 +1,263 @@
+
+> magic-resume@1.0.0 start /home/ecs-user/magic-resume
+> next start -p 7864
+
+  ▲ Next.js 14.2.3
+  - Local:        http://localhost:7864
+
+ ✓ Starting...
+ ⚠ Invalid next.config.mjs options detected: 
+ ⚠     Unrecognized key(s) in object: 'server', 'devServer'
+ ⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+ ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+ ✓ Ready in 1325ms
+[Polish] fetch url: https://ds.yovole.com/api/chat/completions
+[Polish] fetch headers: {
+  'Content-Type': 'application/json',
+  Authorization: 'Bearer sk-833480880d9d417fbcc7ce125ca7d78b'
+}
+[Polish] fetch body: {"model":"DeepSeek-V3","messages":[{"role":"system","content":"你是一个专业的简历优化助手。请帮助优化以下文本，使其更加专业和有吸引力。\n              \n              优化原则：\n              1. 使用更专业的词汇和表达方式\n              2. 突出关键成就和技能\n              3. 保持简洁清晰\n              4. 使用主动语气\n              5. 保持原有信息的完整性\n              6. 保留我输入的格式\n              \n              请直接返回优化后的文本，不要包含任何解释或其他内容。"},{"role":"user","content":"<div class=\"skill-content\">\n  <ul class=\"custom-list\">\n    <li><strong>前端框架：</strong>精通 React 和 Vue.js 生态系统，具备 Next.js 和 Nuxt.js 等服务器端渲染框架实战经验</li>\n    <li><strong>开发语言：</strong>精通 TypeScript、JavaScript(ES6+)、HTML5 和 CSS3</li>\n    <li><strong>UI/样式：</strong>精通现代 CSS 解决方案，包括 TailwindCSS、Sass/Less、CSS Module 和 Styled-components</li>\n    <li><strong>状态管理：</strong>精通 Redux 和 Vuex 等状态管理方案，熟悉 Zustand、Jotai、React Query 等轻量级解决方案</li>\n    <li><strong>工程化工具：</strong>熟练配置 Webpack、Vite、Rollup 等构建工具，掌握 Babel 转译和 ESLint 代码规范实施</li>\n    <li><strong>测试工具：</strong>熟练执行单元测试(Jest)、组件测试(React Testing Library)和端到端测试(Cypress)</li>\n    <li><strong>性能优化：</strong>深入理解浏览器渲染原理，精通性能指标监控、代码分割和懒加载等优化技术</li>\n    <li><strong>版本控制：</strong>熟练使用 Git 进行版本控制，熟悉 SVN</li>\n    <li><strong>技术管理：</strong>成功主导多个大型项目技术架构设计，具备团队管理和技术选型决策经验</li>\n  </ul>\n</div>"}]}
+[Polish] Full response body: {"id":"f6a4c426d71a45cc9dd7627e28b80c4a","object":"chat.completion","created":1748934845,"model":"DeepSeek-V3","choices":[{"index":0,"message":{"role":"assistant","content":"<div class=\"skill-content\">\n  <ul class=\"custom-list\">\n    <li><strong>前端框架：</strong>熟练掌握 React 和 Vue.js 生态系统，包括 Next.js 和 Nuxt.js 等 SSR 框架开发</li>\n    <li><strong>开发语言：</strong>精通 TypeScript 和 JavaScript(ES6+)，熟练掌握 HTML5/CSS3 现代特性</li>\n    <li><strong>UI/样式：</strong>擅长 TailwindCSS、Sass/Less、CSS Module 等现代化 CSS 解决方案</li>\n    <li><strong>状态管理：</strong>熟练运用 Redux 和 Vuex，了解 Zustand、Jotai 等现代状态管理方案</li>\n    <li><strong>构建工具：</strong>熟悉 Webpack、Vite 等构建工具配置，掌握 Babel 和 ESLint 工作流</li>\n    <li><strong>测试开发：</strong>具备 Jest 单元测试、React Testing Library 组件测试和 Cypress E2E 测试经验</li>\n    <li><strong>性能优化：</strong>掌握前端性能调优技术，包括代码分割、懒加载和关键渲染路径优化</li>\n    <li><strong>版本控制：</strong>熟练使用 Git 进行协作开发，熟悉 Git Flow 工作流程</li>\n    <li><strong>架构设计：</strong>具备大型项目架构设计能力，主导过技术选型和团队技术决策</li>\n  </ul>\n</div>","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":1}],"usage":{"prompt_tokens":449,"total_tokens":781,"completion_tokens":332,"prompt_tokens_details":{"cached_tokens":1}}}
+[Polish] Extracted content from full JSON: <div class="skill-content">
+  <ul class="custom-list">
+    <li><strong>前端框架：</strong>熟练掌握 React 和 Vue.js 生态系统，包括 Next.js 和 Nuxt.js 等 SSR 框架开发</li>
+    <li><strong>开发语言：</strong>精通 TypeScript 和 JavaScript(ES6+)，熟练掌握 HTML5/CSS3 现代特性</li>
+    <li><strong>UI/样式：</strong>擅长 TailwindCSS、Sass/Less、CSS Module 等现代化 CSS 解决方案</li>
+    <li><strong>状态管理：</strong>熟练运用 Redux 和 Vuex，了解 Zustand、Jotai 等现代状态管理方案</li>
+    <li><strong>构建工具：</strong>熟悉 Webpack、Vite 等构建工具配置，掌握 Babel 和 ESLint 工作流</li>
+    <li><strong>测试开发：</strong>具备 Jest 单元测试、React Testing Library 组件测试和 Cypress E2E 测试经验</li>
+    <li><strong>性能优化：</strong>掌握前端性能调优技术，包括代码分割、懒加载和关键渲染路径优化</li>
+    <li><strong>版本控制：</strong>熟练使用 Git 进行协作开发，熟悉 Git Flow 工作流程</li>
+    <li><strong>架构设计：</strong>具备大型项目架构设计能力，主导过技术选型和团队技术决策</li>
+  </ul>
+</div>
+[Grammar API] Fetching URL: https://ds.yovole.com/api/chat/completions
+[Grammar API] Fetching Headers: {
+  'Content-Type': 'application/json',
+  Authorization: 'Bearer sk-833480880d9d417fbcc7ce125ca7d78b'
+}
+[Grammar API] Fetching Body: {
+  "model": "DeepSeek-V3",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一个专业的中文简历错别字检查助手。请完整检查以下文本，不要遗漏，以下是要求：\n              1.所有考虑中文语境下的语法组词错误，包括拼写错误，语境用词错误，专业术语错误。\n              2.验证是否有遗漏文字未检查\n              3.对每个发现的问题，请按JSON格式返回\n\n              以下是示例格式：\n              {\n                \"errors\": [\n                  {\n                    \"text\": \"错误的文本\",\n                    \"message\": \"详细的错误说明\",\n                    \"type\": \"spelling\"或\"grammar\",\n                    \"suggestions\": [\"建议修改1\", \"建议修改2\"]\n                  }\n                ]\n              }\n\n              请确保返回的格式可以正常解析"
+    },
+    {
+      "role": "user",
+      "content": "魔方\n高级前端工程师\n离职\n1995/1/1\nzhangsan@example.com\n13800138000\n北京市朝阳区\nhttps://zhangsan.dev\n专业技能\n前端框架：熟练掌握 React 和 Vue.js 生态系统，包括 Next.js 和 Nuxt.js 等 SSR 框架开发\n开发语言：精通 TypeScript 和 JavaScript(ES6+)，熟练掌握 HTML5/CSS3 现代特性\nUI/样式：擅长 TailwindCSS、Sass/Less、CSS Module 等现代化 CSS 解决方案\n状态管理：熟练运用 Redux 和 Vuex，了解 Zustand、Jotai 等现代状态管理方案\n构建工具：熟悉 Webpack、Vite 等构建工具配置，掌握 Babel 和 ESLint 工作流\n测试开发：具备 Jest 单元测试、React Testing Library 组件测试和 Cypress E2E 测试经验\n性能优化：掌握前端性能调优技术，包括代码分割、懒加载和关键渲染路径优化\n版本控制：熟练使用 Git 进行协作开发，熟悉 Git Flow 工作流程\n架构设计：具备大型项目架构设计能力，主导过技术选型和团队技术决策\n工作经验\n字节跳动\n高级前端工程师\n2021/7 - 至今\n负责抖音创作者平台的开发与维护，主导多个核心功能的技术方案设计\n优化项目工程化配置，将构建时间从 8 分钟优化至 2 分钟，提升团队开发效率\n设计并实现组件库，提升代码复用率达 70%，显著减少开发时间\n主导性能优化项目，使平台首屏加载时间减少 50%，接入 APM 监控系统\n指导初级工程师，组织技术分享会，提升团队整体技术水平\n项目经历\n抖音创作者中台\n前端负责人\n2022/6 - 2023/12\n基于 React 开发的创作者数据分析和内容管理平台，服务百万级创作者群体\n包含数据分析、内容管理、收益管理等多个子系统\n使用 Redux 进行状态管理，实现复杂数据流的高效处理\n采用 Ant Design 组件库，确保界面设计的一致性和用户体验\n实施代码分割和懒加载策略，优化大规模应用的加载性能\n微信小程序开发者工具\n核心开发者\n2020/3 - 2021/6\n为开发者提供小程序开发、调试和发布的一站式解决方案\n基于 Electron 构建的跨平台桌面应用\n支持多平台开发，包括 Windows、macOS 和 Linux\n提供实时的错误日志和性能分析工具\n集成第三方插件和 SDK，支持开发者自定义功能\n前端监控平台\n技术负责人\n2021/9 - 2022/3\n一个完整的前端监控解决方案，包含错误监控、性能监控、用户行为分析等功能。\n基于 Vue 和 Element UI 构建，提供实时的监控数据和可视化分析工具。\n支持多种监控指标，包括错误日志、性能指标、用户行为分析等。\n提供详细的错误日志和性能分析工具，帮助开发者定位和优化问题。\n集成第三方插件和 SDK，支持开发者自定义功能。\n教育经历\n北京大学\n计算机科学与技术 · 本科\n2013/9/1 - 2017/6/1\n主修课程：数据结构、算法设计、操作系统、计算机网络、Web开发技术\n专业排名前 5%，连续三年获得一等奖学金\n担任计算机协会技术部部长，组织多次技术分享会\n参与开源项目贡献，获得 GitHub Campus Expert 认证\n第1页结束"
+    }
+  ]
+}
+[Grammar API] External API response status: 200
+[Grammar API] Raw response text: {"id":"36f940619930432697d3f32ac74b4cba","object":"chat.completion","created":1748935053,"model":"DeepSeek-V3","choices":[{"index":0,"message":{"role":"assistant","content":"```json\n{\n  \"errors\": [\n    {\n      \"text\": \"魔方\",\n      \"message\": \"可能是个名字或昵称，但不确定是否拼写正确或有意为之\",\n      \"type\": \"spelling\",\n      \"suggestions\": [\"张魔方\", \"魔方（请确认）\"]\n    },\n    {\n      \"text\": \"离职\",\n      \"message\": \"缺少时间范围，建议补充最后就职时间\",\n      \"type\": \"grammar\",\n      \"suggestions\": [\"离职 (2023/12)\", \"目前离职\"]\n    },\n    {\n      \"text\": \"1995/1/1\",\n      \"message\": \"疑似生日日期，建议注明字段名称\",\n      \"type\": \"grammar\",\n      \"suggestions\": [\"生日: 1995/1/1\", \"出生日期: 1995年1月1日\"]\n    },\n    {\n      \"text\": \"SSR 框架开发\",\n      \"message\": \"专业术语建议使用全称或标准缩写格式\",\n      \"type\": \"grammar\",\n      \"suggestions\": [\"SSR (Server Side Rendering) 框架开发\", \"服务端渲染框架开发\"]\n    },\n    {\n      \"text\": \"CSS Module\",\n      \"message\": \"技术名词大小写不规范\",\n      \"type\": \"spelling\",\n      \"suggestions\": [\"CSS Modules\"]\n    },\n    {\n      \"text\": \"指导初级工程师，组织技术分享会\",\n      \"message\": \"缺少标点符号分割\",\n      \"type\": \"grammar\",\n      \"suggestions\": [\"指导初级工程师；组织技术分享会\", \"指导初级工程师，并组织技术分享会\"]\n    }\n  ]\n}\n```","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":1}],"usage":{"prompt_tokens":872,"total_tokens":1238,"completion_tokens":366,"prompt_tokens_details":{"cached_tokens":1}}}
+[Grammar API] Cleaned response text for JSON parsing: {"id":"36f940619930432697d3f32ac74b4cba","object":"chat.completion","created":1748935053,"model":"DeepSeek-V3","choices":[{"index":0,"message":{"role":"assistant","content":"```json\n{\n  \"errors\": [\n    {\n      \"text\": \"魔方\",\n      \"message\": \"可能是个名字或昵称，但不确定是否拼写正确或有意为之\",\n      \"type\": \"spelling\",\n      \"suggestions\": [\"张魔方\", \"魔方（请确认）\"]\n    },\n    {\n      \"text\": \"离职\",\n      \"message\": \"缺少时间范围，建议补充最后就职时间\",\n      \"type\": \"grammar\",\n      \"suggestions\": [\"离职 (2023/12)\", \"目前离职\"]\n    },\n    {\n      \"text\": \"1995/1/1\",\n      \"message\": \"疑似生日日期，建议注明字段名称\",\n      \"type\": \"grammar\",\n      \"suggestions\": [\"生日: 1995/1/1\", \"出生日期: 1995年1月1日\"]\n    },\n    {\n      \"text\": \"SSR 框架开发\",\n      \"message\": \"专业术语建议使用全称或标准缩写格式\",\n      \"type\": \"grammar\",\n      \"suggestions\": [\"SSR (Server Side Rendering) 框架开发\", \"服务端渲染框架开发\"]\n    },\n    {\n      \"text\": \"CSS Module\",\n      \"message\": \"技术名词大小写不规范\",\n      \"type\": \"spelling\",\n      \"suggestions\": [\"CSS Modules\"]\n    },\n    {\n      \"text\": \"指导初级工程师，组织技术分享会\",\n      \"message\": \"缺少标点符号分割\",\n      \"type\": \"grammar\",\n      \"suggestions\": [\"指导初级工程师；组织技术分享会\", \"指导初级工程师，并组织技术分享会\"]\n    }\n  ]\n}\n```","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":1}],"usage":{"prompt_tokens":872,"total_tokens":1238,"completion_tokens":366,"prompt_tokens_details":{"cached_tokens":1}}}
+[Grammar API] Original nested content string: ```json
+{
+  "errors": [
+    {
+      "text": "魔方",
+      "message": "可能是个名字或昵称，但不确定是否拼写正确或有意为之",
+      "type": "spelling",
+      "suggestions": ["张魔方", "魔方（请确认）"]
+    },
+    {
+      "text": "离职",
+      "message": "缺少时间范围，建议补充最后就职时间",
+      "type": "grammar",
+      "suggestions": ["离职 (2023/12)", "目前离职"]
+    },
+    {
+      "text": "1995/1/1",
+      "message": "疑似生日日期，建议注明字段名称",
+      "type": "grammar",
+      "suggestions": ["生日: 1995/1/1", "出生日期: 1995年1月1日"]
+    },
+    {
+      "text": "SSR 框架开发",
+      "message": "专业术语建议使用全称或标准缩写格式",
+      "type": "grammar",
+      "suggestions": ["SSR (Server Side Rendering) 框架开发", "服务端渲染框架开发"]
+    },
+    {
+      "text": "CSS Module",
+      "message": "技术名词大小写不规范",
+      "type": "spelling",
+      "suggestions": ["CSS Modules"]
+    },
+    {
+      "text": "指导初级工程师，组织技术分享会",
+      "message": "缺少标点符号分割",
+      "type": "grammar",
+      "suggestions": ["指导初级工程师；组织技术分享会", "指导初级工程师，并组织技术分享会"]
+    }
+  ]
+}
+```
+[Grammar API] Cleaned nested content string for JSON parsing: {
+  "errors": [
+    {
+      "text": "魔方",
+      "message": "可能是个名字或昵称，但不确定是否拼写正确或有意为之",
+      "type": "spelling",
+      "suggestions": ["张魔方", "魔方（请确认）"]
+    },
+    {
+      "text": "离职",
+      "message": "缺少时间范围，建议补充最后就职时间",
+      "type": "grammar",
+      "suggestions": ["离职 (2023/12)", "目前离职"]
+    },
+    {
+      "text": "1995/1/1",
+      "message": "疑似生日日期，建议注明字段名称",
+      "type": "grammar",
+      "suggestions": ["生日: 1995/1/1", "出生日期: 1995年1月1日"]
+    },
+    {
+      "text": "SSR 框架开发",
+      "message": "专业术语建议使用全称或标准缩写格式",
+      "type": "grammar",
+      "suggestions": ["SSR (Server Side Rendering) 框架开发", "服务端渲染框架开发"]
+    },
+    {
+      "text": "CSS Module",
+      "message": "技术名词大小写不规范",
+      "type": "spelling",
+      "suggestions": ["CSS Modules"]
+    },
+    {
+      "text": "指导初级工程师，组织技术分享会",
+      "message": "缺少标点符号分割",
+      "type": "grammar",
+      "suggestions": ["指导初级工程师；组织技术分享会", "指导初级工程师，并组织技术分享会"]
+    }
+  ]
+}
+[Grammar API] Successfully parsed nested content into JSON object.
+[Polish] fetch url: https://ds.yovole.com/api/chat/completions
+[Polish] fetch headers: {
+  'Content-Type': 'application/json',
+  Authorization: 'Bearer sk-833480880d9d417fbcc7ce125ca7d78b'
+}
+[Polish] fetch body: {"model":"DeepSeek-V3","messages":[{"role":"system","content":"你是一个专业的简历优化助手。请帮助优化以下文本，使其更加专业和有吸引力。\n              \n              优化原则：\n              1. 使用更专业的词汇和表达方式\n              2. 突出关键成就和技能\n              3. 保持简洁清晰\n              4. 使用主动语气\n              5. 保持原有信息的完整性\n              6. 保留我输入的格式\n              \n              请直接返回优化后的文本，不要包含任何解释或其他内容。"},{"role":"user","content":"<div class=\"skill-content\">\n  <ul class=\"custom-list\">\n    <li><strong>前端框架：</strong>熟练掌握 React 和 Vue.js 生态系统，包括 Next.js 和 Nuxt.js 等 SSR 框架开发</li>\n    <li><strong>开发语言：</strong>精通 TypeScript 和 JavaScript(ES6+)，熟练掌握 HTML5/CSS3 现代特性</li>\n    <li><strong>UI/样式：</strong>擅长 TailwindCSS、Sass/Less、CSS Module 等现代化 CSS 解决方案</li>\n    <li><strong>状态管理：</strong>熟练运用 Redux 和 Vuex，了解 Zustand、Jotai 等现代状态管理方案</li>\n    <li><strong>构建工具：</strong>熟悉 Webpack、Vite 等构建工具配置，掌握 Babel 和 ESLint 工作流</li>\n    <li><strong>测试开发：</strong>具备 Jest 单元测试、React Testing Library 组件测试和 Cypress E2E 测试经验</li>\n    <li><strong>性能优化：</strong>掌握前端性能调优技术，包括代码分割、懒加载和关键渲染路径优化</li>\n    <li><strong>版本控制：</strong>熟练使用 Git 进行协作开发，熟悉 Git Flow 工作流程</li>\n    <li><strong>架构设计：</strong>具备大型项目架构设计能力，主导过技术选型和团队技术决策</li>\n  </ul>\n</div>"}]}
+[Polish] Full response body: {"id":"9e8ce350d76d468c98d984b96aa649bc","object":"chat.completion","created":1748935151,"model":"DeepSeek-V3","choices":[{"index":0,"message":{"role":"assistant","content":"<div class=\"skill-content\">\n  <ul class=\"custom-list\">\n    <li><strong>前端框架：</strong>精通 React 和 Vue.js 生态系统，熟练运用 Next.js 和 Nuxt.js 等 SSR 框架构建高性能应用</li>\n    <li><strong>开发语言：</strong>深入掌握 TypeScript 和 JavaScript(ES6+)，熟练运用 HTML5/CSS3 现代化特性</li>\n    <li><strong>UI/样式：</strong>精通 TailwindCSS、Sass/Less、CSS Module 等现代化 CSS 解决方案，能够构建响应式UI系统</li>\n    <li><strong>状态管理：</strong>熟练掌握 Redux 和 Vuex 状态管理，了解 Zustand、Jotai 等现代轻量级解决方案</li>\n    <li><strong>构建工具：</strong>擅长配置 Webpack 和 Vite 构建工具，优化 Babel 编译和 ESLint 代码规范工作流</li>\n    <li><strong>测试开发：</strong>具备完善的测试开发能力，包括 Jest 单元测试、React Testing Library 组件测试和 Cypress E2E 测试</li>\n    <li><strong>性能优化：</strong>精通前端性能调优策略，实施代码分割、懒加载和关键渲染路径优化方案</li>\n    <li><strong>版本控制：</strong>熟练运用 Git 进行团队协作开发，规范执行 Git Flow 工作流程</li>\n    <li><strong>架构设计：</strong>具有大型项目架构设计经验，主导技术选型决策并制定开发规范</li>\n  </ul>\n</div>","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":1}],"usage":{"prompt_tokens":431,"total_tokens":790,"completion_tokens":359,"prompt_tokens_details":{"cached_tokens":126}}}
+[Polish] Extracted content from full JSON: <div class="skill-content">
+  <ul class="custom-list">
+    <li><strong>前端框架：</strong>精通 React 和 Vue.js 生态系统，熟练运用 Next.js 和 Nuxt.js 等 SSR 框架构建高性能应用</li>
+    <li><strong>开发语言：</strong>深入掌握 TypeScript 和 JavaScript(ES6+)，熟练运用 HTML5/CSS3 现代化特性</li>
+    <li><strong>UI/样式：</strong>精通 TailwindCSS、Sass/Less、CSS Module 等现代化 CSS 解决方案，能够构建响应式UI系统</li>
+    <li><strong>状态管理：</strong>熟练掌握 Redux 和 Vuex 状态管理，了解 Zustand、Jotai 等现代轻量级解决方案</li>
+    <li><strong>构建工具：</strong>擅长配置 Webpack 和 Vite 构建工具，优化 Babel 编译和 ESLint 代码规范工作流</li>
+    <li><strong>测试开发：</strong>具备完善的测试开发能力，包括 Jest 单元测试、React Testing Library 组件测试和 Cypress E2E 测试</li>
+    <li><strong>性能优化：</strong>精通前端性能调优策略，实施代码分割、懒加载和关键渲染路径优化方案</li>
+    <li><strong>版本控制：</strong>熟练运用 Git 进行团队协作开发，规范执行 Git Flow 工作流程</li>
+    <li><strong>架构设计：</strong>具有大型项目架构设计经验，主导技术选型决策并制定开发规范</li>
+  </ul>
+</div>
+[Polish] fetch url: https://ds.yovole.com/api/chat/completions
+[Polish] fetch headers: {
+  'Content-Type': 'application/json',
+  Authorization: 'Bearer sk-833480880d9d417fbcc7ce125ca7d78b'
+}
+[Polish] fetch body: {"model":"DeepSeek-V3","messages":[{"role":"system","content":"你是一个专业的简历优化助手。请帮助优化以下文本，使其更加专业和有吸引力。\n              \n              优化原则：\n              1. 使用更专业的词汇和表达方式\n              2. 突出关键成就和技能\n              3. 保持简洁清晰\n              4. 使用主动语气\n              5. 保持原有信息的完整性\n              6. 保留我输入的格式\n              \n              请直接返回优化后的文本，不要包含任何解释或其他内容。"},{"role":"user","content":"<p></p><ul class=\"custom-list\"><li><p>包含数据分析、内容管理、收益管理等多个子系统</p></li><li><p>使用 Redux 进行状态管理，实现复杂数据流的高效处理</p></li><li><p>采用 Ant Design 组件库，确保界面设计的一致性和用户体验</p></li><li><p>实施代码分割和懒加载策略，优化大规模应用的加载性能</p></li></ul>"}]}
+[Polish] Full response body: {"id":"120bdde19ee14ba9a5ca27248e9f0b61","object":"chat.completion","created":1748937760,"model":"DeepSeek-V3","choices":[{"index":0,"message":{"role":"assistant","content":"<p></p>\n<ul class=\"custom-list\">\n    <li><p>整合数据分析、内容管理和收益管理等核心业务子系统</p></li>\n    <li><p>运用Redux实现高效状态管理，优化复杂数据流处理流程</p></li>\n    <li><p>基于Ant Design组件库开发，确保UI设计规范与用户体验一致性</p></li>\n    <li><p>实施代码分割与动态加载策略，显著提升大型应用性能表现</p></li>\n</ul>","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":1}],"usage":{"prompt_tokens":200,"total_tokens":311,"completion_tokens":111,"prompt_tokens_details":{"cached_tokens":1}}}
+[Polish] Extracted content from full JSON: <p></p>
+<ul class="custom-list">
+    <li><p>整合数据分析、内容管理和收益管理等核心业务子系统</p></li>
+    <li><p>运用Redux实现高效状态管理，优化复杂数据流处理流程</p></li>
+    <li><p>基于Ant Design组件库开发，确保UI设计规范与用户体验一致性</p></li>
+    <li><p>实施代码分割与动态加载策略，显著提升大型应用性能表现</p></li>
+</ul>
+[Polish] fetch url: https://ds.yovole.com/api/chat/completions
+[Polish] fetch headers: {
+  'Content-Type': 'application/json',
+  Authorization: 'Bearer sk-833480880d9d417fbcc7ce125ca7d78b'
+}
+[Polish] fetch body: {"model":"DeepSeek-V3","messages":[{"role":"system","content":"你是一个专业的简历优化助手。请帮助优化以下文本，使其更加专业和有吸引力。\n              \n              优化原则：\n              1. 使用更专业的词汇和表达方式\n              2. 突出关键成就和技能\n              3. 保持简洁清晰\n              4. 使用主动语气\n              5. 保持原有信息的完整性\n              6. 保留我输入的格式\n              \n              请直接返回优化后的文本，不要包含任何解释或其他内容。"},{"role":"user","content":"<ul class=\"custom-list\">\n      <li>负责抖音创作者平台的开发与维护，主导多个核心功能的技术方案设计</li>\n      <li>优化项目工程化配置，将构建时间从 8 分钟优化至 2 分钟，提升团队开发效率</li>\n      <li>设计并实现组件库，提升代码复用率达 70%，显著减少开发时间</li>\n      <li>主导性能优化项目，使平台首屏加载时间减少 50%，接入 APM 监控系统</li>\n      <li>指导初级工程师，组织技术分享会，提升团队整体技术水平</li>\n    </ul>"}]}
+[Polish] Full response body: {"id":"dbead5ee1c0f44c9b51aec16a4819d2d","object":"chat.completion","created":1748937757,"model":"DeepSeek-V3","choices":[{"index":0,"message":{"role":"assistant","content":"<ul class=\"custom-list\">\n      <li>主导抖音创作者平台全栈开发，设计并实现多个核心功能模块的技术架构</li>\n      <li>重构项目工程化体系，通过优化构建流程将编译时间缩短75%，显著提升团队开发效率</li>\n      <li>设计开发高复用性组件库，实现70%的代码复用率，降低重复开发工作量</li>\n      <li>实施全面的性能优化方案，成功将平台首屏加载时间降低50%，并部署APM监控系统</li>\n      <li>担任技术导师角色，定期组织技术培训，有效提升团队整体技术能力</li>\n</ul>","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":1}],"usage":{"prompt_tokens":237,"total_tokens":379,"completion_tokens":142,"prompt_tokens_details":{"cached_tokens":1}}}
+[Polish] Extracted content from full JSON: <ul class="custom-list">
+      <li>主导抖音创作者平台全栈开发，设计并实现多个核心功能模块的技术架构</li>
+      <li>重构项目工程化体系，通过优化构建流程将编译时间缩短75%，显著提升团队开发效率</li>
+      <li>设计开发高复用性组件库，实现70%的代码复用率，降低重复开发工作量</li>
+      <li>实施全面的性能优化方案，成功将平台首屏加载时间降低50%，并部署APM监控系统</li>
+      <li>担任技术导师角色，定期组织技术培训，有效提升团队整体技术能力</li>
+</ul>
+[Polish] fetch url: https://ds.yovole.com/api/chat/completions
+[Polish] fetch headers: {
+  'Content-Type': 'application/json',
+  Authorization: 'Bearer sk-833480880d9d417fbcc7ce125ca7d78b'
+}
+[Polish] fetch body: {"model":"DeepSeek-V3","messages":[{"role":"system","content":"你是一个专业的简历优化助手。请帮助优化以下文本，使其更加专业和有吸引力。\n              \n              优化原则：\n              1. 使用更专业的词汇和表达方式\n              2. 突出关键成就和技能\n              3. 保持简洁清晰\n              4. 使用主动语气\n              5. 保持原有信息的完整性\n              6. 保留我输入的格式\n              \n              请直接返回优化后的文本，不要包含任何解释或其他内容。"},{"role":"user","content":"<div class=\"skill-content\">\n  <ul class=\"custom-list\">\n    <li>前端框架：熟悉 React、Vue.js，熟悉 Next.js、Nuxt.js 等 SSR 框架</li>\n    <li>开发语言：TypeScript、JavaScript(ES6+)、HTML5、CSS3</li>\n    <li>UI/样式：熟悉 TailwindCSS、Sass/Less、CSS Module、Styled-components</li>\n    <li>状态管理：Redux、Vuex、Zustand、Jotai、React Query</li>\n    <li>工程化工具：Webpack、Vite、Rollup、Babel、ESLint</li>\n    <li>测试工具：Jest、React Testing Library、Cypress</li>\n    <li>性能优化：熟悉浏览器渲染原理、性能指标监控、代码分割、懒加载等优化技术</li>\n    <li>版本控制：Git、SVN</li>\n    <li>技术管理：具备团队管理经验，主导过多个大型项目的技术选型和架构设计</li>\n  </ul>\n</div>"}]}
+[Polish] Full response body: {"id":"0ae5061ba31e4ad88ad3048de6e26590","object":"chat.completion","created":1748938052,"model":"DeepSeek-V3","choices":[{"index":0,"message":{"role":"assistant","content":"<div class=\"skill-content\">\n  <ul class=\"custom-list\">\n    <li><strong>前端框架：</strong>精通React、Vue.js生态系统，熟练运用Next.js、Nuxt.js等SSR框架开发高性能应用</li>\n    <li><strong>开发语言：</strong>熟练掌握TypeScript、JavaScript(ES6+)、HTML5、CSS3等核心技术</li>\n    <li><strong>UI/样式：</strong>精通TailwindCSS、Sass/Less预处理器，熟练运用CSS Module、Styled-components等现代CSS方案</li>\n    <li><strong>状态管理：</strong>深入理解Redux、Vuex状态管理机制，熟练使用Zustand、Jotai等轻量级方案，掌握React Query数据管理</li>\n    <li><strong>工程化工具：</strong>熟练配置Webpack、Vite、Rollup等构建工具，精通Babel转译及ESLint代码规范</li>\n    <li><strong>测试工具：</strong>具备完善的单元测试和E2E测试能力，熟练使用Jest、React Testing Library、Cypress等测试框架</li>\n    <li><strong>性能优化：</strong>深入理解浏览器渲染原理，具备Lighthouse性能指标监控经验，精通代码分割、懒加载等优化技术</li>\n    <li><strong>版本控制：</strong>精通Git工作流程，熟悉SVN版本控制系统</li>\n    <li><strong>技术管理：</strong>丰富的团队管理经验，成功主导多个企业级项目的技术选型和架构设计决策</li>\n  </ul>\n</div>","reasoning_content":null,"tool_calls":null},"logprobs":null,"finish_reason":"stop","matched_stop":1}],"usage":{"prompt_tokens":340,"total_tokens":696,"completion_tokens":356,"prompt_tokens_details":{"cached_tokens":100}}}
+[Polish] Extracted content from full JSON: <div class="skill-content">
+  <ul class="custom-list">
+    <li><strong>前端框架：</strong>精通React、Vue.js生态系统，熟练运用Next.js、Nuxt.js等SSR框架开发高性能应用</li>
+    <li><strong>开发语言：</strong>熟练掌握TypeScript、JavaScript(ES6+)、HTML5、CSS3等核心技术</li>
+    <li><strong>UI/样式：</strong>精通TailwindCSS、Sass/Less预处理器，熟练运用CSS Module、Styled-components等现代CSS方案</li>
+    <li><strong>状态管理：</strong>深入理解Redux、Vuex状态管理机制，熟练使用Zustand、Jotai等轻量级方案，掌握React Query数据管理</li>
+    <li><strong>工程化工具：</strong>熟练配置Webpack、Vite、Rollup等构建工具，精通Babel转译及ESLint代码规范</li>
+    <li><strong>测试工具：</strong>具备完善的单元测试和E2E测试能力，熟练使用Jest、React Testing Library、Cypress等测试框架</li>
+    <li><strong>性能优化：</strong>深入理解浏览器渲染原理，具备Lighthouse性能指标监控经验，精通代码分割、懒加载等优化技术</li>
+    <li><strong>版本控制：</strong>精通Git工作流程，熟悉SVN版本控制系统</li>
+    <li><strong>技术管理：</strong>丰富的团队管理经验，成功主导多个企业级项目的技术选型和架构设计决策</li>
+  </ul>
+</div>
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ ⨯ TypeError: Failed to parse body as FormData.
+    at node:internal/deps/undici/undici:5675:27
+    at successSteps (node:internal/deps/undici/undici:5719:27)
+    at fullyReadBody (node:internal/deps/undici/undici:4609:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async consumeBody (node:internal/deps/undici/undici:5728:7)
+    at async /home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:15:8660
+    at async rP (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:15:7978)
+    at async r5 (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:18:1139)
+    at async doRender (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:1438:30)
+    at async cacheEntry.responseCache.get.routeKind (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:1599:28)
+[Polish] fetch url: https://ds.yovole.com/api/chat/completions
+[Polish] fetch headers: {
+  'Content-Type': 'application/json',
+  Authorization: 'Bearer sk-833480880d9d417fbcc7ce125ca7d78b'
+}
+[Polish] fetch body: {"model":"DeepSeek-V3","messages":[{"role":"system","content":"你是一个专业的简历优化助手。请帮助优化以下文本，使其更加专业和有吸引力。\n              \n              优化原则：\n              1. 使用更专业的词汇和表达方式\n              2. 突出关键成就和技能\n              3. 保持简洁清晰\n              4. 使用主动语气\n              5. 保持原有信息的完整性\n              6. 保留我输入的格式\n              \n              请直接返回优化后的文本，不要包含任何解释或其他内容。"},{"role":"user","content":"<div class=\"skill-content\">\n  <ul class=\"custom-list\">\n    <li>前端框架：熟悉 React、Vue.js，熟悉 Next.js、Nuxt.js 等 SSR 框架</li>\n    <li>开发语言：TypeScript、JavaScript(ES6+)、HTML5、CSS3</li>\n    <li>UI/样式：熟悉 TailwindCSS、Sass/Less、CSS Module、Styled-components</li>\n    <li>状态管理：Redux、Vuex、Zustand、Jotai、React Query</li>\n    <li>工程化工具：Webpack、Vite、Rollup、Babel、ESLint</li>\n    <li>测试工具：Jest、React Testing Library、Cypress</li>\n    <li>性能优化：熟悉浏览器渲染原理、性能指标监控、代码分割、懒加载等优化技术</li>\n    <li>版本控制：Git、SVN</li>\n    <li>技术管理：具备团队管理经验，主导过多个大型项目的技术选型和架构设计</li>\n  </ul>\n</div>"}]}
+[Polish] Full response body: {"id":"chatcmpl-ff1af8743ecf45a1ab2d306796ffb276","object":"chat.completion","created":1750639120,"model":"DeepSeek-V3","choices":[{"index":0,"message":{"role":"assistant","reasoning_content":null,"content":"<div class=\"skill-content\">\n  <ul class=\"custom-list\">\n    <li><strong>前端框架：</strong>精通 React、Vue.js 及其生态系统，具备 Next.js、Nuxt.js 等 SSR 框架实战经验</li>\n    <li><strong>开发语言：</strong>熟练掌握 TypeScript 和 JavaScript(ES6+)，精通 HTML5 语义化与 CSS3 现代布局技术</li>\n    <li><strong>UI/样式方案：</strong>擅长 TailwindCSS、Sass/Less 预处理器，熟练应用 CSS Module 和 Styled-components 等 CSS-in-JS 解决方案</li>\n    <li><strong>状态管理：</strong>精通 Redux、Vuex 等主流状态管理方案，熟悉 Zustand、Jotai 等轻量级状态库及 React Query 数据请求方案</li>\n    <li><strong>构建工具：</strong>深度掌握 Webpack、Vite 配置优化，熟悉 Rollup 打包及 Babel 转译，具备完善的 ESLint 规范实施经验</li>\n    <li><strong>测试体系：</strong>实施 Jest 单元测试方案，熟练运用 React Testing Library 组件测试，具备 Cypress E2E 测试实战经验</li>\n    <li><strong>性能工程：</strong>深入理解浏览器渲染机制，善于通过代码分割、懒加载等技术优化核心性能指标</li>\n    <li><strong>版本控制：</strong>熟练使用 Git 进行协作开发，熟悉 Git Flow 工作流</li>\n    <li><strong>技术管理：</strong>主导过 5+ 大型项目技术架构设计，具备成熟的技术选型方法论和研发团队管理经验</li>\n  </ul>\n</div>","tool_calls":[]},"logprobs":null,"finish_reason":"stop","stop_reason":null}],"usage":{"prompt_tokens":340,"total_tokens":725,"completion_tokens":385,"prompt_tokens_details":null},"prompt_logprobs":null,"kv_transfer_params":null}
+[Polish] Extracted content from full JSON: <div class="skill-content">
+  <ul class="custom-list">
+    <li><strong>前端框架：</strong>精通 React、Vue.js 及其生态系统，具备 Next.js、Nuxt.js 等 SSR 框架实战经验</li>
+    <li><strong>开发语言：</strong>熟练掌握 TypeScript 和 JavaScript(ES6+)，精通 HTML5 语义化与 CSS3 现代布局技术</li>
+    <li><strong>UI/样式方案：</strong>擅长 TailwindCSS、Sass/Less 预处理器，熟练应用 CSS Module 和 Styled-components 等 CSS-in-JS 解决方案</li>
+    <li><strong>状态管理：</strong>精通 Redux、Vuex 等主流状态管理方案，熟悉 Zustand、Jotai 等轻量级状态库及 React Query 数据请求方案</li>
+    <li><strong>构建工具：</strong>深度掌握 Webpack、Vite 配置优化，熟悉 Rollup 打包及 Babel 转译，具备完善的 ESLint 规范实施经验</li>
+    <li><strong>测试体系：</strong>实施 Jest 单元测试方案，熟练运用 React Testing Library 组件测试，具备 Cypress E2E 测试实战经验</li>
+    <li><strong>性能工程：</strong>深入理解浏览器渲染机制，善于通过代码分割、懒加载等技术优化核心性能指标</li>
+    <li><strong>版本控制：</strong>熟练使用 Git 进行协作开发，熟悉 Git Flow 工作流</li>
+    <li><strong>技术管理：</strong>主导过 5+ 大型项目技术架构设计，具备成熟的技术选型方法论和研发团队管理经验</li>
+  </ul>
+</div>
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'bind')
+    at NextNodeServer.handleRequestImpl (/home/ecs-user/magic-resume/node_modules/.pnpm/next@14.2.3_react-dom@18.3.1_react@18.3.1__react@18.3.1_sass@1.83.4/node_modules/next/dist/server/base-server.js:478:50)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
