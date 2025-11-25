@@ -95,6 +95,18 @@
       ]
     }
   },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "register": "Register",
+    "haveAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "registerSuccess": "Registration successful, please login"
+  },
   "dashboard": {
     "sidebar": {
       "resumes": "Resumes",
@@ -187,11 +199,11 @@
   "pdfExport": {
     "button": {
       "export": "Export",
-      "exportPdf": "Export PDF (Server)",
+      "exportPdf": "Download PDF (Browser)",
       "exportJson": "Export JSON Config",
       "exporting": "Exporting...",
       "exportingJson": "Exporting...",
-      "print": "Browser Print"
+      "print": "Download PDF (Browser)"
     },
     "toast": {
       "success": "PDF exported successfully",

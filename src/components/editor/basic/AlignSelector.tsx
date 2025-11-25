@@ -16,7 +16,7 @@ const AlignSelector: React.FC<AlignSelectorProps> = ({ value, onChange }) => {
           height="48"
           viewBox="0 0 48 48"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+          xmlns="Web/assets/images/favicon.ico"
         >
           <circle cx="15" cy="24" r="6" className="fill-current" />
           <rect x="27" y="21" width="15" height="2" className="fill-current" />
@@ -34,7 +34,7 @@ const AlignSelector: React.FC<AlignSelectorProps> = ({ value, onChange }) => {
           height="48"
           viewBox="0 0 48 48"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+          xmlns="Web/assets/images/favicon.ico"
         >
           <circle cx="24" cy="15" r="6" className="fill-current" />
           <rect
@@ -58,7 +58,7 @@ const AlignSelector: React.FC<AlignSelectorProps> = ({ value, onChange }) => {
           height="48"
           viewBox="0 0 48 48"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+          xmlns="Web/assets/images/favicon.ico"
         >
           <circle cx="33" cy="24" r="6" className="fill-current" />
           <rect x="6" y="21" width="15" height="2" className="fill-current" />

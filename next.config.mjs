@@ -10,14 +10,6 @@ const config = {
     ignoreBuildErrors: true,
   },
   output: "standalone",
-  // 设置服务器端口
-  server: {
-    port: 7864
-  },
-  // 设置开发服务器端口
-  devServer: {
-    port: 7864
-  }
 };
 
 export default withNextIntl(config);

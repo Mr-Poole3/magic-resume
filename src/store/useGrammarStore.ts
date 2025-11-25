@@ -42,13 +42,11 @@ export const useGrammarStore = create<GrammarStore>((set, get) => ({
   checkGrammar: async (text: string) => {
     const {
       selectedModel,
-      deepseekApiKey,
-      deepseekModelId,
+      doubaoModelId,
     } = useAIConfigStore.getState();
 
     const config = AI_MODEL_CONFIGS[selectedModel];
-    const apiKey = config.useFixedApiKey ? config.fixedApiKey : deepseekApiKey;
-    const modelId = deepseekModelId || config.defaultModel;
+    const modelId = doubaoModelId || config.defaultModel;
 
     set({ isChecking: true });
 
@@ -60,7 +58,6 @@ export const useGrammarStore = create<GrammarStore>((set, get) => ({
         },
         body: JSON.stringify({
           content: text,
-          apiKey,
           model: config.requiresModelId ? modelId : config.defaultModel,
           modelType: selectedModel,
         }),

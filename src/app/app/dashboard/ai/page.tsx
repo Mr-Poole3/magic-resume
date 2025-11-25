@@ -1,7 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { Label } from "@/components/ui/label";
-import DeepSeekLogo from "@/components/ai/icon/IconDeepseek";
+import DoubaoLogo from "@/components/ai/icon/IconDoubao";
 import {
   Select,
   SelectContent,
@@ -12,21 +12,20 @@ import {
 import { useAIConfigStore } from "@/store/useAIConfigStore";
 import { cn } from "@/lib/utils";
 import { AI_MODEL_CONFIGS } from "@/config/ai";
+import { Input } from "@/components/ui/input";
 
 const AISettingsPage = () => {
   const {
-    deepseekApiKey,
-    deepseekModelId,
-    setDeepseekApiKey,
-    setDeepseekModelId,
+    doubaoModelId,
+    setDoubaoModelId,
     selectedModel,
     setSelectedModel
   } = useAIConfigStore();
 
   const t = useTranslations();
 
-  const handleDeepseekModelChange = (value: string) => {
-    setDeepseekModelId(value);
+  const handleDoubaoModelChange = (value: string) => {
+    setDoubaoModelId(value);
   };
 
   return (
@@ -38,9 +37,9 @@ const AISettingsPage = () => {
               {t("dashboard.settings.ai.currentModel")}
             </Label>
             <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/10">
-              <DeepSeekLogo className="h-5 w-5 text-purple-500" />
+              <DoubaoLogo className="h-5 w-5 text-purple-500" />
               <span className="font-medium text-sm text-primary">
-                {t("dashboard.settings.ai.deepseek.title")}
+                {t("dashboard.settings.ai.doubao.title")}
               </span>
             </div>
           </div>
@@ -51,23 +50,23 @@ const AISettingsPage = () => {
             <div>
               <h2 className="text-2xl font-semibold flex items-center gap-2">
                 <div className="shrink-0 text-purple-500">
-                  <DeepSeekLogo className="h-6 w-6" />
+                  <DoubaoLogo className="h-6 w-6" />
                 </div>
-                {t("dashboard.settings.ai.deepseek.title")}
+                {t("dashboard.settings.ai.doubao.title")}
               </h2>
               <p className="mt-2 text-muted-foreground">
-                {t("dashboard.settings.ai.deepseek.description")}
+                {t("dashboard.settings.ai.doubao.description")}
               </p>
             </div>
 
             <div className="space-y-6">
               <div className="space-y-4">
                 <Label className="text-base font-medium">
-                  {t("dashboard.settings.ai.deepseek.modelId") || "选择模型"}
+                  {t("dashboard.settings.ai.doubao.modelId") || "选择模型"}
                 </Label>
                 <Select 
-                  value={deepseekModelId || AI_MODEL_CONFIGS.deepseek.defaultModel} 
-                  onValueChange={handleDeepseekModelChange}
+                  value={doubaoModelId || AI_MODEL_CONFIGS.doubao.defaultModel} 
+                  onValueChange={handleDoubaoModelChange}
                 >
                   <SelectTrigger className={cn(
                     "h-11",
@@ -75,10 +74,10 @@ const AISettingsPage = () => {
                     "border-gray-200 dark:border-gray-800",
                     "focus:ring-2 focus:ring-primary/20"
                   )}>
-                    <SelectValue placeholder="选择DeepSeek模型" />
+                    <SelectValue placeholder="选择豆包模型" />
                   </SelectTrigger>
                   <SelectContent>
-                    {AI_MODEL_CONFIGS.deepseek.availableModels?.map((modelName) => (
+                    {AI_MODEL_CONFIGS.doubao.availableModels?.map((modelName) => (
                       <SelectItem key={modelName} value={modelName}>
                         {modelName}
                       </SelectItem>
@@ -95,7 +94,7 @@ const AISettingsPage = () => {
                   </span>
                 </div>
                 <p className="text-xs text-green-600 dark:text-green-500 mt-1">
-                  DeepSeek 已使用内置 API 密钥配置，无需额外设置
+                  密钥由服务器配置，无需设置
                 </p>
               </div>
             </div>

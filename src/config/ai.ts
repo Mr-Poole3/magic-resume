@@ -1,7 +1,7 @@
 import { AIModelType } from "@/store/useAIConfigStore";
 
 export interface AIModelConfig {
-  url: (endpoint: string) => string;
+  url: (endpoint?: string) => string;
   requiresModelId: boolean;
   defaultModel?: string;
   availableModels?: string[];
@@ -11,16 +11,14 @@ export interface AIModelConfig {
 }
 
 export const AI_MODEL_CONFIGS: Record<AIModelType, AIModelConfig> = {
-  deepseek: {
-    url: (endpoint: string) => "https://ds.yovole.com/api/chat/completions",
+  doubao: {
+    url: (endpoint?: string) => `${endpoint || "https://ark.cn-beijing.volces.com/api/v3"}/chat/completions`,
     requiresModelId: true,
-    availableModels: ["DeepSeek-V3", "DeepSeek-R1"],
-    defaultModel: "DeepSeek-V3",
-    useFixedApiKey: true,
-    fixedApiKey: "sk-833480880d9d417fbcc7ce125ca7d78b",
+    availableModels: ["doubao-seed-1-6-flash-250828"],
+    defaultModel: "doubao-seed-1-6-flash-250828",
     headers: (apiKey: string) => ({
       "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey || AI_MODEL_CONFIGS.deepseek.fixedApiKey}`,
+      Authorization: `Bearer ${apiKey}`,
     }),
   }
 };

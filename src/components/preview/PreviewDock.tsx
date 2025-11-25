@@ -59,16 +59,13 @@ const PreviewDock = ({
   const { checkGrammar, isChecking } = useGrammarCheck();
   const {
     selectedModel,
-    deepseekApiKey,
-    deepseekModelId,
+    doubaoModelId,
   } = useAIConfigStore();
 
   const handleGrammarCheck = useCallback(async () => {
     if (!resumeContentRef.current) return;
     const config = AI_MODEL_CONFIGS[selectedModel];
-    const isConfigured = config.useFixedApiKey
-      ? !!(deepseekModelId || config.defaultModel) // 对DeepSeek使用固定API密钥时，检查是否有模型（包括默认模型）
-      : deepseekApiKey && deepseekModelId;
+    const isConfigured = !!(doubaoModelId || config.defaultModel);
 
     if (!isConfigured) {
       toast.error(
@@ -94,8 +91,7 @@ const PreviewDock = ({
   }, [
     resumeContentRef,
     selectedModel,
-    deepseekApiKey,
-    deepseekModelId,
+    doubaoModelId,
     t,
     router,
     checkGrammar,

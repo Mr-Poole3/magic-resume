@@ -10,10 +10,10 @@ import { Button } from "@/components/ui/button";
 import Logo from "@/components/shared/Logo";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import LanguageSwitch from "@/components/shared/LanguageSwitch";
-import { GitHubStars } from "@/components/shared/GitHubStars";
 import ScrollHeader from "./client/ScrollHeader";
 import MobileMenu from "./client/MobileMenu";
 import GoDashboard from "./GoDashboard";
+import AuthStatus from "@/components/shared/AuthStatus";
 
 export default function LandingHeader() {
   const t = useTranslations("home");
@@ -36,13 +36,6 @@ export default function LandingHeader() {
 
             <div className="hidden md:flex items-center gap-4">
               <LanguageSwitch />
-              <ThemeToggle>
-                <div className="w-8 h-8 relative cursor-pointer rounded-md hover:bg-accent/50 flex items-center justify-center">
-                  <Sun className="h-[1.2rem] w-[1.2rem] absolute inset-0 m-auto rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                  <Moon className="h-[1.2rem] w-[1.2rem] absolute inset-0 m-auto rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                </div>
-              </ThemeToggle>
-              <GitHubStars />
 
               {/* <Link
                 href={`/${locale}/changelog`}
@@ -60,6 +53,7 @@ export default function LandingHeader() {
                   {t("header.startButton")}
                 </Button>
               </GoDashboard>
+              <AuthStatus />
             </div>
 
             <button
@@ -80,6 +74,7 @@ export default function LandingHeader() {
         isOpen={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}
         buttonText={t("header.startButton")}
+        extraItems={[{ icon: null as any, label: "auth", component: <AuthStatus /> }]}
       />
     </>
   );

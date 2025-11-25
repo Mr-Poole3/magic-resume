@@ -46,8 +46,7 @@ const Field = ({
   const router = useRouter();
   const {
     selectedModel,
-    deepseekApiKey,
-    deepseekModelId,
+    doubaoModelId,
   } = useAIConfigStore();
   const t = useTranslations();
 
@@ -250,9 +249,7 @@ const Field = ({
             placeholder={placeholder}
             onPolish={() => {
               const config = AI_MODEL_CONFIGS[selectedModel];
-              const isConfigured = config.useFixedApiKey
-                ? !!(deepseekModelId || config.defaultModel)
-                : deepseekApiKey && deepseekModelId;
+              const isConfigured = !!(doubaoModelId || config.defaultModel);
 
               if (!isConfigured) {
                 toast.error(

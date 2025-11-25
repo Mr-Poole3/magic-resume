@@ -24,11 +24,7 @@ interface AIPolishDialogProps {
   onApply: (content: string) => void;
 }
 
-// 过滤掉DeepSeek-R1返回内容中的<think>标签内容
-function filterThinkContent(content: string): string {
-  // 查找并移除<think>...</think>标签内的内容
-  return content.replace(/<think>([\s\S]*?)<\/think>/g, '').trim();
-}
+ 
 
 export default function AIPolishDialog({
   open,
@@ -41,8 +37,7 @@ export default function AIPolishDialog({
   const [polishedContent, setPolishedContent] = useState("");
   const {
     selectedModel,
-    deepseekApiKey,
-    deepseekModelId,
+    doubaoModelId,
   } = useAIConfigStore();
   const abortControllerRef = useRef<AbortController | null>(null);
   const polishedContentRef = useRef<HTMLDivElement>(null);
@@ -52,10 +47,7 @@ export default function AIPolishDialog({
       const config = AI_MODEL_CONFIGS[selectedModel];
       
       // 检查配置是否完整
-      const isConfigured =
-        selectedModel === "deepseek" && config.useFixedApiKey
-          ? !!(deepseekModelId || config.defaultModel) // 对于DeepSeek，如果使用固定API Key，检查是否有模型（包括默认模型）
-          : deepseekApiKey && deepseekModelId;
+      const isConfigured = !!(doubaoModelId || config.defaultModel);
 
       if (!isConfigured) {
         toast.error(t("error.configRequired"));
@@ -68,23 +60,12 @@ export default function AIPolishDialog({
 
       abortControllerRef.current = new AbortController();
 
-      // 获取API密钥，如果模型使用固定密钥则不需要传递
-      const apiKey = 
-        selectedModel === "deepseek" && config.useFixedApiKey
-          ? undefined // 使用固定密钥，不需要传递
-          : selectedModel === "deepseek" 
-            ? deepseekApiKey 
-            : undefined;
-
       // 双重转义内容
       const escapedContent = JSON.stringify(content);
       console.log("[AIPolishDialog] 请求参数:", {
         content: escapedContent,
         modelType: selectedModel,
-        apiKey: apiKey || "使用固定API密钥",
-        model: selectedModel === "deepseek" 
-          ? (deepseekModelId || config.defaultModel) // 使用选择的模型或默认模型
-          : deepseekModelId,
+        model: doubaoModelId || config.defaultModel,
       });
       
       const response = await fetch("/api/polish", {
@@ -93,13 +74,10 @@ export default function AIPolishDialog({
         body: JSON.stringify({
           content: escapedContent, // 转义后的内容
           modelType: selectedModel,
-          apiKey,
-          model: selectedModel === "deepseek" 
-            ? (deepseekModelId || config.defaultModel) // 使用选择的模型或默认模型
-            : deepseekModelId,
+          model: doubaoModelId || config.defaultModel,
         }),
-        signal: abortControllerRef.current.signal
-      });
+      signal: abortControllerRef.current.signal
+    });
 
       console.log("[AIPolishDialog] API响应状态:", response.status);
       if (!response.ok) {
@@ -122,10 +100,7 @@ export default function AIPolishDialog({
         console.log(`[AIPolishDialog] 收到新内容 chunk, 长度: ${chunk.length}, 总长度: ${totalContent.length}`);
         
         // 过滤并设置内容
-        const filteredChunk = selectedModel === "deepseek" && deepseekModelId === "DeepSeek-R1" 
-          ? filterThinkContent(chunk) 
-          : chunk;
-          
+        const filteredChunk = chunk;
         setPolishedContent((prev) => {
           const newContent = prev + filteredChunk;
           console.log('[AIPolishDialog] polishedContent 长度:', newContent.length);
@@ -137,14 +112,6 @@ export default function AIPolishDialog({
           });
           return newContent;
         });
-      }
-      
-      // 最终过滤一次完整内容，确保没有遗漏
-      if (selectedModel === "deepseek" && deepseekModelId === "DeepSeek-R1") {
-        const filteredTotal = filterThinkContent(totalContent);
-        if (filteredTotal !== totalContent) {
-          setPolishedContent(filteredTotal);
-        }
       }
       
       console.log("[AIPolishDialog] 最终 polishedContent:", totalContent);

@@ -1,11 +1,10 @@
 "use client";
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Download,
   Loader2,
   FileJson,
-  Printer,
   ChevronDown,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -17,11 +16,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import html2pdf from "html2pdf.js";
 
 const getOptimizedStyles = () => {
   const styleCache = new Map();
   const startTime = performance.now();
-
   const styles = Array.from(document.styleSheets)
     .map((sheet) => {
       try {
@@ -30,24 +29,18 @@ const getOptimizedStyles = () => {
             const ruleText = rule.cssText;
             if (styleCache.has(ruleText)) return false;
             styleCache.set(ruleText, true);
-
-            if (rule instanceof CSSFontFaceRule) return false;
-            if (ruleText.includes("font-family")) return false;
             if (ruleText.includes("@keyframes")) return false;
             if (ruleText.includes("animation")) return false;
             if (ruleText.includes("transition")) return false;
-            if (ruleText.includes("hover")) return false;
             return true;
           })
           .map((rule) => rule.cssText)
           .join("\n");
-      } catch (e) {
-        console.warn("Style processing error:", e);
+      } catch {
         return "";
       }
     })
     .join("\n");
-
   console.log(`Style processing took ${performance.now() - startTime}ms`);
   return styles;
 };
@@ -86,9 +79,8 @@ const PdfExport = () => {
   const { activeResume } = useResumeStore();
   const { globalSettings = {}, title } = activeResume || {};
   const t = useTranslations("pdfExport");
-  const printFrameRef = useRef<HTMLIFrameElement>(null);
 
-  const handleExport = async () => {
+  const handleBrowserDownload = async () => {
     const exportStartTime = performance.now();
     setIsExporting(true);
 
@@ -99,47 +91,36 @@ const PdfExport = () => {
       }
 
       const clonedElement = pdfElement.cloneNode(true) as HTMLElement;
-
-      const pageBreakLines =
-        clonedElement.querySelectorAll<HTMLElement>(".page-break-line");
+      const pageBreakLines = clonedElement.querySelectorAll<HTMLElement>(".page-break-line");
       pageBreakLines.forEach((line) => {
-        line.style.display = "none";
+        line.remove();
       });
 
-      const [styles] = await Promise.all([
-        getOptimizedStyles(),
-        optimizeImages(clonedElement),
-      ]);
+      clonedElement.style.width = "210mm";
+      clonedElement.style.minHeight = "297mm";
+      clonedElement.style.background = "#ffffff";
+      clonedElement.style.boxSizing = "border-box";
 
-      const response = await fetch(
-        "https://1255612844-0z3iovadu8.ap-chengdu.tencentscf.com/generate-pdf",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            content: clonedElement.outerHTML,
-            styles,
-            margin: globalSettings.pagePadding,
-          }),
-          // 允许跨域请求
-          mode: "cors",
-        }
-      );
+      const container = document.createElement("div");
+      container.style.position = "fixed";
+      container.style.left = "-9999px";
+      document.body.appendChild(container);
+      container.appendChild(clonedElement);
 
-      if (!response.ok) {
-        throw new Error(`PDF generation failed: ${response.status}`);
-      }
+      await optimizeImages(clonedElement);
 
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${title}.pdf`;
-      link.click();
+      const opt = {
+        margin: 0,
+        filename: `${title || "resume"}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: Math.max(2, Math.ceil(window.devicePixelRatio || 1)), useCORS: true, scrollY: 0 },
+        pagebreak: { mode: ["css"] },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+      } as any;
 
-      window.URL.revokeObjectURL(url);
+      await html2pdf().set(opt).from(clonedElement).save();
+
+      document.body.removeChild(container);
       console.log(`Total export took ${performance.now() - exportStartTime}ms`);
       toast.success(t("toast.success"));
     } catch (error) {
@@ -175,132 +156,8 @@ const PdfExport = () => {
     }
   };
 
-  const handlePrint = () => {
-    if (!printFrameRef.current) {
-      console.error("Print frame not found");
-      return;
-    }
-
-    const resumeContent = document.getElementById("resume-preview");
-    if (!resumeContent) {
-      console.error("Resume content not found");
-      return;
-    }
-
-    const actualContent = resumeContent.parentElement;
-    if (!actualContent) {
-      console.error("Actual content not found");
-      return;
-    }
-
-    console.log("Found content:", actualContent);
-
-    const pagePadding = globalSettings?.pagePadding;
-    const iframeWindow = printFrameRef.current.contentWindow;
-    if (!iframeWindow) {
-      console.error("IFrame window not found");
-      return;
-    }
-
-    try {
-      iframeWindow.document.open();
-      const htmlContent = `
-        <!DOCTYPE html>
-        <html>
-          <head>
-            <title>Print Resume</title>
-            <style>
-              @font-face {
-                font-family: "MiSans VF";
-                src: url("/fonts/MiSans-VF.ttf") format("woff2");
-                font-weight: normal;
-                font-style: normal;
-                font-display: swap;
-              }
-
-              @page {
-                size: A4;
-                margin: ${pagePadding}px;
-                padding: 0;
-              }
-              * {
-                box-sizing: border-box;
-              }
-              html, body {
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                background: white;
-              }
-              body {
-                font-family: sans-serif;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-              }
-
-              #resume-preview {
-                padding: 0 !important;
-                margin: 0 !important;
-                font-family: "MiSans VF", sans-serif !important;
-              }
-
-              #print-content {
-                width: 210mm;
-                min-height: 297mm;
-                margin: 0 auto;
-                padding: 0;
-                background: white;
-                box-shadow: none;
-              }
-              #print-content * {
-                box-shadow: none !important;
-                transform: none !important;
-                scale: 1 !important;
-              }
-              .scale-90 {
-                transform: none !important;
-              }
-              
-              .page-break-line {
-                display: none;
-              }
-
-              ${Array.from(document.styleSheets)
-                .map((sheet) => {
-                  try {
-                    return Array.from(sheet.cssRules)
-                      .map((rule) => rule.cssText)
-                      .join("\n");
-                  } catch (e) {
-                    console.warn("Could not copy styles from sheet:", e);
-                    return "";
-                  }
-                })
-                .join("\n")}
-            </style>
-          </head>
-          <body>
-            <div id="print-content">
-              ${actualContent.innerHTML}
-            </div>
-          </body>
-        </html>
-      `;
-
-      iframeWindow.document.write(htmlContent);
-      iframeWindow.document.close();
-
-      setTimeout(() => {
-        try {
-          iframeWindow.focus();
-          iframeWindow.print();
-        } catch (error) {
-          console.error("Error  print:", error);
-        }
-      }, 1000);
-    } catch (error) {
-      console.error("Error setting up print:", error);
-    }
+  const handlePrint = async () => {
+    await handleBrowserDownload();
   };
 
   const isLoading = isExporting || isExportingJson;
@@ -334,12 +191,8 @@ const PdfExport = () => {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={handleExport} disabled={isLoading}>
-            <Download className="w-4 h-4 mr-2" />
-            {t("button.exportPdf")}
-          </DropdownMenuItem>
           <DropdownMenuItem onClick={handlePrint} disabled={isLoading}>
-            <Printer className="w-4 h-4 mr-2" />
+            <Download className="w-4 h-4 mr-2" />
             {t("button.print")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={handleJsonExport} disabled={isLoading}>
@@ -348,17 +201,6 @@ const PdfExport = () => {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <iframe
-        ref={printFrameRef}
-        style={{
-          position: "absolute",
-          width: "210mm",
-          height: "297mm",
-          visibility: "hidden",
-          zIndex: -1,
-        }}
-        title="Print Frame"
-      />
     </>
   );
 };

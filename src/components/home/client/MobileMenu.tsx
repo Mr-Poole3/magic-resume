@@ -42,12 +42,6 @@ export default function MobileMenu({
         <nav className="mx-auto max-w-[1200px] px-4 py-6 flex flex-col gap-6">
           <div className="flex items-center justify-center gap-8">
             <LanguageSwitch />
-            <ThemeToggle>
-              <div className="w-8 h-8 relative cursor-pointer rounded-md hover:bg-accent/50 flex items-center justify-center">
-                <Sun className="h-[1.2rem] w-[1.2rem] absolute inset-0 m-auto rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                <Moon className="h-[1.2rem] w-[1.2rem] absolute inset-0 m-auto rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              </div>
-            </ThemeToggle>
             <GitHubStars />
           </div>
 

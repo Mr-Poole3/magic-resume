@@ -74,7 +74,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
                           <AlertCircle className="w-4 h-4 mt-0.5 text-red-500 shrink-0" />
                           <div className="flex-1">
                             <div className="flex items-start justify-between gap-2">
-                              <p>{error.message}</p>
+                              <p>{error.error}</p>
                               <Button
                                 variant="ghost"
                                 size="sm"
@@ -84,19 +84,14 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
                                 定位
                               </Button>
                             </div>
-                            {error.suggestions.length > 0 && (
+                            {error.suggestion && error.suggestion.length > 0 && (
                               <div className="mt-1">
                                 <p className="text-xs text-muted-foreground font-medium">
                                   建议修改：
                                 </p>
-                                {error.suggestions.map((suggestion, i) => (
-                                  <p
-                                    key={i}
-                                    className="text-xs mt-1 px-2 py-1 bg-muted rounded"
-                                  >
-                                    {suggestion}
-                                  </p>
-                                ))}
+                                <p className="text-xs mt-1 px-2 py-1 bg-muted rounded">
+                                  {error.suggestion}
+                                </p>
                               </div>
                             )}
                           </div>

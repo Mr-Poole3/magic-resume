@@ -48,7 +48,7 @@ const ThemeModal = ({
           className="h-32 w-32"
           viewBox="0 0 200 200"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+          xmlns="Web/assets/images/favicon.ico"
         >
           <circle cx="100" cy="100" r="70" fill="hsl(262.1, 83.3%, 57.8%)" />
           <rect

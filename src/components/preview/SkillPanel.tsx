@@ -36,7 +36,7 @@ const SkillSection = ({ skill, globalSettings, showTitle = true }: SkillSectionP
             fontSize: `${globalSettings?.baseFontSize || 14}px`,
             lineHeight: globalSettings?.lineHeight || 1.6,
           }}
-          dangerouslySetInnerHTML={{ __html: skill }}
+          dangerouslySetInnerHTML={{ __html: skill || "" }}
         />
       </motion.div>
     </motion.div>

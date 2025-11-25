@@ -1,8 +1,7 @@
 import { ReactNode } from "react";
 import { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import Document from "@/components/Document";
+import { getMessages, getTranslations } from "next-intl/server";
 import { Providers } from "@/app/providers";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -23,19 +22,12 @@ export async function generateMetadata({
 }
 
 export default async function LocaleLayout({ children }: Props) {
-  const locale = await getLocale();
-
   const messages = await getMessages();
 
   return (
-    <Document
-      locale={locale}
-      bodyClassName="overflow-y-hidden w-full"
-    >
-      <NextIntlClientProvider messages={messages}>
-        <Providers>{children}</Providers>
-        <Toaster position="top-center" richColors />
-      </NextIntlClientProvider>
-    </Document>
+    <NextIntlClientProvider messages={messages}>
+      <Providers>{children}</Providers>
+      <Toaster position="top-center" richColors />
+    </NextIntlClientProvider>
   );
 }

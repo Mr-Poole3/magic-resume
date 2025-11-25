@@ -2,16 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { AIModelType } from "@/store/useAIConfigStore";
 import { AI_MODEL_CONFIGS } from "@/config/ai";
 
-// 过滤掉DeepSeek-R1返回内容中的<think>标签内容
-function filterThinkContent(content: string): string {
-  // 查找并移除<think>...</think>标签内的内容
-  return content.replace(/<think>([\s\S]*?)<\/think>/g, '').trim();
-}
-
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { apiKey, model, content, modelType } = body;
+    const { model, content, modelType } = body;
 
     const modelConfig = AI_MODEL_CONFIGS[modelType as AIModelType];
     if (!modelConfig) {
@@ -19,15 +13,14 @@ export async function POST(req: NextRequest) {
     }
 
     const url = modelConfig.url(modelConfig.requiresModelId ? body.apiEndpoint : undefined);
-
-    // 如果是DeepSeek模型且配置了固定API密钥，则使用固定密钥
-    const effectiveApiKey = modelType === "deepseek" && modelConfig.useFixedApiKey
-      ? modelConfig.fixedApiKey
-      : apiKey;
+    const effectiveApiKey = process.env.ARK_API_KEY || "";
+    if (!effectiveApiKey) {
+      return NextResponse.json({ error: "ARK_API_KEY is missing" }, { status: 500 });
+    }
 
     const externalApiRequestBody = {
       model: modelConfig.requiresModelId 
-        ? (modelType === "deepseek" ? model : model) // DeepSeek使用传入的model参数
+        ? model
         : modelConfig.defaultModel,
       // response_format: { // 暂时移除此字段进行测试
       //   type: "json_object"
@@ -61,10 +54,7 @@ export async function POST(req: NextRequest) {
       ]
     };
 
-    console.log("[Grammar API] Fetching URL:", url);
     const constructedHeaders = modelConfig.headers(effectiveApiKey);
-    console.log("[Grammar API] Fetching Headers:", constructedHeaders);
-    console.log("[Grammar API] Fetching Body:", JSON.stringify(externalApiRequestBody, null, 2));
 
     const response = await fetch(url, {
       method: "POST",
@@ -82,11 +72,7 @@ export async function POST(req: NextRequest) {
     let responseText = await response.text();
     console.log("[Grammar API] Raw response text:", responseText);
 
-    // 如果是DeepSeek-R1模型，过滤<think>标签内容
-    if (modelType === "deepseek" && model === "DeepSeek-R1") {
-      responseText = filterThinkContent(responseText);
-      console.log("[Grammar API] Filtered response text:", responseText);
-    }
+    
 
     // 清理 Markdown 代码块标记
     if (responseText.startsWith("```json")) {

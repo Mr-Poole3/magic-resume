@@ -140,7 +140,7 @@ export function SidePanel() {
         <SettingCard icon={Layout} title={t("layout.title")}>
           <LayoutSetting
             menuSections={menuSections}
-            activeSection={activeSection}
+            activeSection={activeSection || ""}
             setActiveSection={setActiveSection}
             toggleSectionVisibility={toggleSectionVisibility}
             updateMenuSections={updateMenuSections}
@@ -436,7 +436,7 @@ export function SidePanel() {
                       >
                         <span className="sr-only">增加</span>
                         <svg
-                          xmlns="http://www.w3.org/2000/svg"
+                          xmlns="Web/assets/images/favicon.ico"
                           width="12"
                           height="12"
                           viewBox="0 0 24 24"
@@ -463,7 +463,7 @@ export function SidePanel() {
                       >
                         <span className="sr-only">减少</span>
                         <svg
-                          xmlns="http://www.w3.org/2000/svg"
+                          xmlns="Web/assets/images/favicon.ico"
                           width="12"
                           height="12"
                           viewBox="0 0 24 24"
@@ -532,7 +532,7 @@ export function SidePanel() {
                       >
                         <span className="sr-only">增加</span>
                         <svg
-                          xmlns="http://www.w3.org/2000/svg"
+                          xmlns="Web/assets/images/favicon.ico"
                           width="12"
                           height="12"
                           viewBox="0 0 24 24"
@@ -560,7 +560,7 @@ export function SidePanel() {
                       >
                         <span className="sr-only">减少</span>
                         <svg
-                          xmlns="http://www.w3.org/2000/svg"
+                          xmlns="Web/assets/images/favicon.ico"
                           width="12"
                           height="12"
                           viewBox="0 0 24 24"
@@ -629,7 +629,7 @@ export function SidePanel() {
                       >
                         <span className="sr-only">增加</span>
                         <svg
-                          xmlns="http://www.w3.org/2000/svg"
+                          xmlns="Web/assets/images/favicon.ico"
                           width="12"
                           height="12"
                           viewBox="0 0 24 24"
@@ -657,7 +657,7 @@ export function SidePanel() {
                       >
                         <span className="sr-only">减少</span>
                         <svg
-                          xmlns="http://www.w3.org/2000/svg"
+                          xmlns="Web/assets/images/favicon.ico"
                           width="12"
                           height="12"
                           viewBox="0 0 24 24"

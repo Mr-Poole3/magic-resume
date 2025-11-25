@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { Metadata } from "next";
+import { getLocale } from "next-intl/server";
 import "./globals.css";
 import "./font.css";
 
@@ -22,6 +23,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Props) {
-  return children;
+export default async function RootLayout({ children }: Props) {
+  const locale = await getLocale();
+  return (
+    <html lang={locale} suppressHydrationWarning>
+      <body>{children}</body>
+    </html>
+  );
 }
